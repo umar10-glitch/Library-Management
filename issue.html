@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Issue / Return</title>
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body{
+        background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+        color:white;
+        min-height:100vh;
+    }
+
+    /* NAVBAR */
+    nav{
+        background: rgba(0,0,0,0.4);
+        backdrop-filter: blur(10px);
+        padding:18px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        box-shadow:0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    nav h2{
+        font-size:26px;
+        letter-spacing:1px;
+    }
+
+    nav a{
+        color:white;
+        text-decoration:none;
+        margin-left:18px;
+        font-size:18px;
+        transition:0.3s;
+    }
+
+    nav a:hover{
+        color:#ffd369;
+    }
+
+    /* MAIN CARD */
+    .container{
+        width:90%;
+        max-width:1100px;
+        margin:40px auto;
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(10px);
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    /* HEADINGS */
+    h1{
+        margin-bottom:20px;
+        font-size:32px;
+    }
+
+    h3{
+        margin:15px 0;
+        font-size:22px;
+    }
+
+    /* INPUTS */
+    input, select{
+        width:100%;
+        padding:12px;
+        margin:10px 0;
+        border-radius:8px;
+        border:none;
+        outline:none;
+        font-size:16px;
+    }
+
+    /* BUTTON */
+    button{
+        margin: 5px;
+        background:#ffd369;
+        border:none;
+        padding:12px 18px;
+        border-radius:8px;
+        cursor:pointer;
+        font-size:17px;
+        font-weight:bold;
+        transition:0.3s;
+    }
+
+    button:hover{
+        transform:scale(1.05);
+        background:#ffb703;
+    }
+
+    /* LIST ITEMS */
+    .item{
+        background: rgba(0,0,0,0.3);
+        padding:12px;
+        margin:10px 0;
+        border-radius:8px;
+        font-size:18px;
+    }
+
+    /* SMALL TEXT */
+    p{
+        font-size:18px;
+        line-height:1.6;
+    }
+</style>
+</head>
+
+<body onload="seedData(); displayIssuedBooks(); populateBookDropdown();">
+
+<nav>
+    <h2>Issue / Return</h2>
+    <div>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="books.html">Manage Books</a>
+        <a href="index.html">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Issue Book</h3>
+        <input type="text" id="student" placeholder="Student name">
+        <br>
+        <select id="bookSelect"></select>
+        <br>
+        <button onclick="issueBook()">Issue</button>
+    </div>
+
+    <div class="card">
+        <h3>Issued Books</h3>
+        <ul id="issuedList"></ul>
+    </div>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
